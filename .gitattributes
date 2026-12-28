@@ -1,0 +1,4 @@
+# Statistiques de langages GitHub : docs/ contient le site (code réel), pas de la documentation.
+docs/** linguist-documentation=false
+docs/js/vendor/** linguist-vendored
+docs/data/** linguist-generated

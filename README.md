@@ -1,7 +1,11 @@
+![League of Legends](docs/img/banner.jpg)
+
 # Qu'est-ce qui fait gagner une partie de League of Legends chez les pros ?
 
 Visualisation interactive de données · Université Lyon 1 · M2 · 2026–2027
 Groupe 13 : Jawhar Marzougui, Wajdi Hamdoun, Mostafa Harmoush
+
+**Site : <https://jawhar-marzougui.github.io/dataviz-lol-groupe13/>**
 
 Quatre vues D3.js liées pour explorer, sur plusieurs milliers de parties professionnelles,
 les facteurs associés à la victoire : avance en or, objectifs neutres, remontées, draft et objets.
@@ -13,9 +17,24 @@ les facteurs associés à la victoire : avance en or, objectifs neutres, remont�
 | 3 · Remontées | La partie peut-elle encore basculer ? | Nuage de points (écart à 15 min × écart final), zone des remontées, pinceau de sélection, taux de remontée par ligue |
 | 4 · Draft et objets | Quels champions et objets sont associés à la victoire ? | Grille d'icônes par classe, taille = présence, anneau = taux de victoire (divergent) ; détail par champion avec objets |
 
-**Liens entre vues** : les filtres globaux (ligue, année, côté) s'appliquent à toutes les vues ;
-une sélection au pinceau dans la vue 3 met à jour la vue 2 (objectifs pris par les équipes sélectionnées)
-et la vue 4 (champions joués par ces équipes).
+**Liens entre vues** : les filtres globaux (ligue, année, côté) s'appliquent à toutes les vues.
+Une sélection au pinceau dans la vue 3 ajoute sa courbe dans la vue 1, montre dans la vue 2 les objectifs
+pris par les équipes sélectionnées et, dans la vue 4, les champions qu'elles ont joués (sur- ou sous-représentés).
+Un clic sur un champion dans la vue 4 surligne ses parties dans la vue 3.
+
+## Repères : la carte
+
+<img src="docs/img/lol-map.webp" alt="La Faille de l'invocateur vue du dessus" width="520" align="right">
+
+Deux équipes de cinq s'affrontent sur la Faille de l'invocateur : le **côté bleu** part d'en bas à gauche,
+le **côté rouge** d'en haut à droite. L'**or** (sbires, monstres, tours, éliminations) sert à acheter des
+objets ; l'écart d'or mesure qui mène. Les **objectifs neutres** sont dans la rivière : larves du Néant,
+Héraut et Baron en haut, dragons (âme au 4<sup>e</sup>) en bas, Atakhan (depuis 2025) dans l'une des deux fosses.
+Avant la partie, la **draft** : chaque équipe bannit 5 champions puis en choisit 5.
+
+Le site ouvre sur cette carte annotée, avant les quatre vues.
+
+<br clear="right">
 
 ## Structure
 
@@ -27,6 +46,7 @@ preprocessing/            Python (pandas) : téléchargement et pré-traitement
 data/raw/                 données brutes (non versionnées)
 docs/                     site statique publié sur GitHub Pages
   index.html, css/, js/   D3 v7 (fourni dans js/vendor/), modules ES sans framework
+  img/                    logo et carte (versions allégées pour le web)
   data/                   JSON agrégés produits par build_data.py
 ```
 
@@ -88,3 +108,4 @@ committer `docs/data/` et de pousser.
 
 Oracle's Elixir (Tim Sevenhuysen) · Leaguepedia (lol.fandom.com, CC BY-SA) · Data Dragon (Riot Games).
 League of Legends est une marque de Riot Games ; projet universitaire non affilié.
+Logo et carte de la Faille de l'invocateur : Riot Games, utilisés à des fins non commerciales.

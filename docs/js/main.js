@@ -22,6 +22,7 @@ async function main() {
     `${years[0]}–${years[years.length - 1]}, ${leagues.length} ligues et compétitions`;
   document.getElementById("credits").textContent =
     `Données construites le ${state.data.built} · Data Dragon ${state.data.ddragon} · `
+    + "Logo et carte : Riot Games (usage non commercial) · "
     + "Jawhar Marzougui, Wajdi Hamdoun, Mostafa Harmoush.";
 
   // Filtres globaux, triés par nombre de parties.

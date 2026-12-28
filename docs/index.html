@@ -10,6 +10,8 @@
 </head>
 <body>
   <header class="page-header">
+    <div class="hero">
+    <div class="hero-text">
     <p class="kicker">Visualisation interactive · Université Lyon 1 · M2 · Groupe 13</p>
     <h1>Qu'est-ce qui fait gagner une partie de League of Legends chez les pros ?</h1>
     <p class="lede">
@@ -22,6 +24,9 @@
       L'équipe qui prend le premier Baron est souvent déjà en tête : la vue 2 permet de comparer les objectifs
       à écart d'or égal.
     </p>
+    </div>
+    <img class="hero-logo" src="img/lol-logo.jpg" width="1060" height="440" alt="Logo de League of Legends">
+    </div>
   </header>
 
   <nav class="filters" aria-label="Filtres globaux">
@@ -46,6 +51,36 @@
   </nav>
 
   <main>
+    <section class="view intro-map" aria-labelledby="map-title">
+      <div class="map-layout">
+        <figure class="map-figure">
+          <div class="map-frame">
+            <img src="img/lol-map.webp" width="1000" height="665" loading="lazy"
+                 alt="La Faille de l'invocateur vue du dessus : base bleue en bas à gauche, base rouge en haut à droite, rivière en diagonale.">
+            <span class="map-tag side-blue" style="left: 20%; top: 77%;">Base bleue</span>
+            <span class="map-tag side-red" style="left: 71%; top: 14%;">Base rouge</span>
+            <span class="map-tag objective" style="left: 38%; top: 29%;">Baron · Héraut · Larves</span>
+            <span class="map-tag objective" style="left: 62%; top: 61%;">Dragons · Âme</span>
+          </div>
+          <figcaption>La Faille de l'invocateur, vue du dessus. Image : Riot Games.</figcaption>
+        </figure>
+        <div class="map-text">
+          <p class="view-num">Repères</p>
+          <h2 id="map-title">Une partie en 30 secondes</h2>
+          <ul class="map-points">
+            <li><strong>Deux équipes de cinq</strong> : le côté bleu part d'en bas à gauche, le côté rouge d'en haut à droite.
+              La partie se gagne en détruisant le Nexus adverse.</li>
+            <li><strong>L'or</strong> vient des sbires, des monstres, des tours et des éliminations ; il sert à acheter des objets.
+              L'<em>écart d'or</em> entre les deux équipes mesure qui mène (vue 1).</li>
+            <li><strong>Les objectifs neutres</strong> sont dans la rivière : larves du Néant, Héraut puis Baron en haut,
+              dragons (et l'âme du dragon au 4<sup>e</sup>) en bas. Atakhan, ajouté en 2025, apparaît dans l'une des deux fosses (vue 2).</li>
+            <li><strong>Une remontée</strong>, c'est gagner après avoir été mené d'au moins 1 500 or à 15 min (vue 3).</li>
+            <li><strong>La draft</strong> : avant la partie, chaque équipe bannit 5 champions puis en choisit 5 (vue 4).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
     <section class="view" id="view1" aria-labelledby="v1-title">
       <div class="view-head">
         <p class="view-num">Vue 1 · Avance en or</p>

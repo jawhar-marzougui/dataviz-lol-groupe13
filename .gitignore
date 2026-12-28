@@ -5,3 +5,6 @@ __pycache__/
 .venv/
 .DS_Store
 Thumbs.db
+
+# Images originales (les versions allégées pour le web sont dans docs/img/)
+/img/
