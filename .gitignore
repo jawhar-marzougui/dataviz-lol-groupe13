@@ -1,0 +1,7 @@
+# Données brutes (volumineuses, re-téléchargeables) : seuls les JSON agrégés de site/data/ sont versionnés
+data/raw/
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+Thumbs.db

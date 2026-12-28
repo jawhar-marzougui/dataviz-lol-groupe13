@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Qu'est-ce qui fait gagner une partie de League of Legends chez les pros ?</title>
+  <meta name="description" content="Visualisation interactive : avance en or, objectifs, remontées et draft dans les parties professionnelles de League of Legends.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Ccircle cx=%228%22 cy=%228%22 r=%227%22 fill=%22%23257de0%22/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="page-header">
+    <p class="kicker">Visualisation interactive · Université Lyon 1 · M2 · Groupe 13</p>
+    <h1>Qu'est-ce qui fait gagner une partie de League of Legends chez les pros ?</h1>
+    <p class="lede">
+      « L'équipe qui a l'avantage en or à 15 minutes gagne », « le premier Baron décide de la partie »…
+      Ces idées reçues sont vérifiées ici sur <strong id="n-games">…</strong> parties professionnelles
+      (<span id="data-span">…</span>, source : Oracle's Elixir).
+    </p>
+    <p class="caveat">
+      Les données sont observationnelles : les vues montrent des <em>associations</em>, pas des causes.
+      L'équipe qui prend le premier Baron est souvent déjà en tête : la vue 2 permet de comparer les objectifs
+      à écart d'or égal.
+    </p>
+  </header>
+
+  <nav class="filters" aria-label="Filtres globaux">
+    <label>Ligue
+      <select id="f-league"></select>
+    </label>
+    <label>Année
+      <select id="f-year"></select>
+    </label>
+    <label>Côté
+      <select id="f-side">
+        <option value="all">Les deux</option>
+        <option value="b">Bleu</option>
+        <option value="r">Rouge</option>
+      </select>
+    </label>
+    <span class="filter-count" id="filter-count" aria-live="polite"></span>
+    <span class="selection-chip" id="selection-chip" hidden>
+      <span id="selection-text"></span>
+      <button type="button" id="clear-selection">Effacer la sélection</button>
+    </span>
+  </nav>
+
+  <main>
+    <section class="view" id="view1" aria-labelledby="v1-title">
+      <div class="view-head">
+        <p class="view-num">Vue 1 · Avance en or</p>
+        <h2 id="v1-title">À partir de quel écart d'or une partie est-elle « jouée » ?</h2>
+        <p class="view-sub" id="v1-sub"></p>
+      </div>
+      <div class="controls">
+        <div class="segmented" role="radiogroup" aria-label="Minute de la partie" id="v1-minutes"></div>
+        <button type="button" class="ghost" id="v1-play">▶ Animer 10 → 25 min</button>
+      </div>
+      <div class="legend" id="v1-legend"></div>
+      <div class="chart" id="v1-chart"></div>
+      <p class="note" id="v1-note"></p>
+      <details class="table-view"><summary>Voir les données en tableau</summary><div id="v1-table"></div></details>
+    </section>
+
+    <section class="view" id="view2" aria-labelledby="v2-title">
+      <div class="view-head">
+        <p class="view-num">Vue 2 · Objectifs</p>
+        <h2 id="v2-title">Quel objectif est le plus associé à la victoire ?</h2>
+        <p class="view-sub" id="v2-sub"></p>
+      </div>
+      <div class="controls">
+        <label class="toggle"><input type="checkbox" id="v2-even"> À écart d'or égal (± 1 000 or à 15 min)</label>
+      </div>
+      <div class="legend" id="v2-legend"></div>
+      <div class="chart" id="v2-chart"></div>
+      <p class="note" id="v2-note"></p>
+      <details class="table-view"><summary>Voir les données en tableau</summary><div id="v2-table"></div></details>
+    </section>
+
+    <section class="view" id="view3" aria-labelledby="v3-title">
+      <div class="view-head">
+        <p class="view-num">Vue 3 · Remontées</p>
+        <h2 id="v3-title">La partie peut-elle encore basculer ?</h2>
+        <p class="view-sub" id="v3-sub"></p>
+      </div>
+      <div class="controls">
+        <button type="button" class="ghost" id="v3-select-comebacks">Sélectionner les remontées</button>
+        <span class="hint">Glissez sur le nuage pour sélectionner des parties : les vues 2 et 4 se mettent à jour.</span>
+      </div>
+      <div class="legend" id="v3-legend"></div>
+      <div class="v3-layout">
+        <div class="chart" id="v3-chart"></div>
+        <div class="side-panel">
+          <h3>Taux de remontée par ligue</h3>
+          <p class="panel-sub">Part des équipes en retard d'au moins 1 500 or à 15 min qui gagnent quand même.</p>
+          <div id="v3-leagues"></div>
+        </div>
+      </div>
+      <p class="note" id="v3-note"></p>
+      <details class="table-view"><summary>Voir les données en tableau</summary><div id="v3-table"></div></details>
+    </section>
+
+    <section class="view" id="view4" aria-labelledby="v4-title">
+      <div class="view-head">
+        <p class="view-num">Vue 4 · Draft et objets</p>
+        <h2 id="v4-title">Quels champions et quels objets sont associés à la victoire ?</h2>
+        <p class="view-sub" id="v4-sub"></p>
+      </div>
+      <div class="controls">
+        <div class="segmented" role="radiogroup" aria-label="Taille des icônes" id="v4-metric"></div>
+        <label>Minimum de parties jouées
+          <select id="v4-min">
+            <option value="5">5</option>
+            <option value="10" selected>10</option>
+            <option value="25">25</option>
+            <option value="50">50</option>
+          </select>
+        </label>
+      </div>
+      <div class="legend" id="v4-legend"></div>
+      <div class="v4-layout">
+        <div id="v4-grid" class="champ-grid"></div>
+        <aside class="side-panel" id="v4-detail" aria-live="polite">
+          <p class="panel-empty">Cliquez sur un champion pour voir son taux de victoire selon l'écart d'or à 15 min et ses objets les plus achetés.</p>
+        </aside>
+      </div>
+      <p class="note" id="v4-note"></p>
+      <details class="table-view"><summary>Voir les données en tableau</summary><div id="v4-table"></div></details>
+    </section>
+
+    <section class="view method" aria-labelledby="m-title">
+      <h2 id="m-title">Méthode et limites</h2>
+      <ul>
+        <li><strong>Données.</strong> Oracle's Elixir (lignes « équipe » et « joueur »), ligues majeures et compétitions internationales.
+          Icônes et classes de champions : Data Dragon (Riot Games). Objets de fin de partie : Leaguepedia (table ScoreboardPlayers),
+          joints sur la date et les dix champions de la partie.</li>
+        <li><strong>Point de vue « équipe ».</strong> Chaque partie compte deux fois, une fois pour chaque équipe. Le filtre « Côté »
+          ne garde que les équipes du côté choisi.</li>
+        <li><strong>Données partielles.</strong> Pour certaines ligues (surtout la LPL), les écarts d'or à 10/15/20/25 min manquent :
+          ces parties sont exclues des vues 1 et 3 et de l'option « à écart d'or égal ». À 20 et 25 min, seules les parties encore en cours comptent.</li>
+        <li><strong>Remontée.</strong> Une équipe en retard d'au moins 1 500 or à 15 min qui gagne la partie (définition reprise de
+          <em>Comeback Analysis in Professional League of Legends</em>).</li>
+        <li><strong>Objectifs.</strong> Larves du Néant = l'équipe qui en a pris le plus ; âme du dragon = 4 dragons élémentaires ;
+          Atakhan n'existe que depuis 2025. Intervalles de confiance à 95 % (Wilson).</li>
+      </ul>
+      <p class="credits" id="credits"></p>
+    </section>
+  </main>
+
+  <div class="tooltip" id="tooltip" role="tooltip" hidden></div>
+  <p class="loading" id="loading">Chargement des données…</p>
+
+  <script src="js/vendor/d3.v7.min.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

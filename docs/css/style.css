@@ -1,0 +1,196 @@
+/* Jetons de couleur : palette catégorielle validée (ordre fixe), surfaces, encres. */
+:root {
+  color-scheme: light;
+  --page: #f9f9f9;
+  --surface-1: #ffffff;
+  --text-primary: #191919;
+  --text-secondary: #666666;
+  --grid: #e7e7e7;
+  --axis: #c2c2c2;
+  --border: rgba(11, 11, 11, 0.10);
+  --hover-wash: rgba(11, 11, 11, 0.05);
+  --series-1: #257de0;  /* bleu    : LCK, victoire, barres */
+  --series-2: #f47230;  /* orange  : LPL, défaite */
+  --series-3: #00b894;  /* aqua    : LEC */
+  --series-4: #f2a600;  /* jaune   : Amérique du Nord */
+  --neutral-series: #666666;
+  --div-pos: #1b64be;   /* divergent : > 50 % */
+  --div-mid: #efefef;
+  --div-neg: #dc3c3d;   /* divergent : < 50 % */
+  --highlight: rgba(37, 125, 224, 0.10);
+  --font: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page: #0b0b0b;
+    --surface-1: #191919;
+    --text-primary: #efefef;
+    --text-secondary: #9c9c9c;
+    --grid: #303030;
+    --axis: #474747;
+    --border: rgba(255, 255, 255, 0.10);
+    --hover-wash: rgba(255, 255, 255, 0.06);
+    --series-1: #338ced;
+    --series-2: #e76624;
+    --series-3: #00a888;
+    --series-4: #d28e05;
+    --neutral-series: #9c9c9c;
+    --div-pos: #338ced;
+    --div-mid: #383838;
+    --div-neg: #eb6263;
+    --highlight: rgba(51, 140, 237, 0.14);
+  }
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text-primary);
+  font: 15px/1.5 var(--font);
+}
+.page-header, main, .filters { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+.page-header { padding-top: 40px; padding-bottom: 8px; }
+.kicker, .view-num { color: var(--text-secondary); font-size: 13px; margin: 0 0 6px; text-transform: uppercase; letter-spacing: .04em; }
+h1 { font-size: 30px; line-height: 1.2; margin: 0 0 12px; }
+h2 { font-size: 21px; line-height: 1.3; margin: 0 0 4px; }
+h3 { font-size: 15px; margin: 0 0 4px; }
+.lede { font-size: 17px; max-width: 820px; margin: 0 0 8px; }
+.caveat { color: var(--text-secondary); max-width: 820px; margin: 0; }
+
+/* Filtres globaux : une seule ligne, collée en haut, au-dessus de toutes les vues. */
+.filters {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px;
+  padding-top: 12px; padding-bottom: 12px; margin-top: 16px;
+  background: var(--page);
+  border-bottom: 1px solid var(--border);
+}
+.filters label, .controls label { display: inline-flex; align-items: center; gap: 8px; color: var(--text-secondary); font-size: 14px; }
+select, button {
+  font: inherit; font-size: 14px; color: var(--text-primary);
+  background: var(--surface-1); border: 1px solid var(--border); border-radius: 6px;
+  padding: 5px 10px; cursor: pointer;
+}
+select:focus-visible, button:focus-visible, input:focus-visible, .champ:focus-visible {
+  outline: 2px solid var(--series-1); outline-offset: 2px;
+}
+button.ghost:hover, select:hover { background: var(--hover-wash); }
+.filter-count { color: var(--text-secondary); font-size: 14px; font-variant-numeric: tabular-nums; }
+.selection-chip {
+  display: inline-flex; align-items: center; gap: 10px; font-size: 14px;
+  background: var(--highlight); border-radius: 999px; padding: 3px 4px 3px 12px;
+}
+.selection-chip[hidden] { display: none; }
+.selection-chip button { border-radius: 999px; padding: 2px 10px; }
+
+.view {
+  background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px;
+  padding: 24px; margin: 24px 0;
+}
+.view-sub { color: var(--text-secondary); margin: 0; max-width: 860px; }
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin: 16px 0 8px; }
+.hint { color: var(--text-secondary); font-size: 13px; }
+.segmented { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+.segmented button { border: 0; border-radius: 0; background: transparent; padding: 5px 12px; }
+.segmented button + button { border-left: 1px solid var(--border); }
+.segmented button[aria-checked="true"] { background: var(--text-primary); color: var(--surface-1); font-weight: 600; }
+.toggle { cursor: pointer; }
+.toggle input { accent-color: var(--series-1); width: 16px; height: 16px; }
+
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--text-secondary); margin: 4px 0 4px; min-height: 20px; }
+.legend .key { display: inline-flex; align-items: center; gap: 6px; }
+.legend .swatch-line { width: 16px; height: 0; border-top: 2px solid; }
+.legend .swatch-line.dashed { border-top-style: dashed; }
+.legend .swatch-rect { width: 12px; height: 12px; border-radius: 3px; }
+.legend .swatch-ring { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid; }
+.legend .swatch-dot { width: 9px; height: 9px; border-radius: 50%; }
+.legend .ramp { width: 120px; height: 10px; border-radius: 3px; }
+
+.chart { position: relative; width: 100%; }
+.chart svg, .chart canvas { display: block; }
+.note { color: var(--text-secondary); font-size: 13px; margin: 8px 0 0; }
+
+/* Axes et grilles : récessifs. */
+.axis text { fill: var(--text-secondary); font: 12px var(--font); font-variant-numeric: tabular-nums; }
+.axis path, .axis line { stroke: var(--axis); }
+.axis.no-domain path { display: none; }
+.grid line { stroke: var(--grid); }
+.grid path { display: none; }
+.axis-title { fill: var(--text-secondary); font: 12px var(--font); }
+.ref-line { stroke: var(--text-secondary); stroke-dasharray: 3 3; stroke-width: 1; }
+.ref-label { fill: var(--text-secondary); font: 12px var(--font); }
+.crosshair { stroke: var(--text-secondary); stroke-width: 1; pointer-events: none; }
+.annotation { fill: var(--text-primary); font: 600 12px var(--font); }
+.bar-label { fill: var(--text-primary); font: 12px var(--font); font-variant-numeric: tabular-nums; }
+.cat-label { fill: var(--text-primary); font: 13px var(--font); }
+
+/* Tooltip : la valeur d'abord, l'étiquette ensuite. */
+.tooltip {
+  position: fixed; z-index: 50; pointer-events: none; max-width: 360px;
+  background: var(--surface-1); color: var(--text-primary);
+  border: 1px solid var(--border); border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.14);
+  padding: 10px 12px; font-size: 13px;
+}
+.tooltip .tt-title { font-weight: 600; margin-bottom: 4px; }
+.tooltip .tt-sub { color: var(--text-secondary); margin-bottom: 6px; }
+.tooltip .tt-row { display: flex; align-items: center; gap: 8px; }
+.tooltip .tt-key { width: 12px; height: 0; border-top: 2px solid; flex: none; }
+.tooltip .tt-key.dashed { border-top-style: dashed; }
+.tooltip .tt-val { white-space: nowrap; font-weight: 600; font-variant-numeric: tabular-nums; }
+.tooltip .tt-lab { color: var(--text-secondary); }
+.tooltip .tt-draft { display: grid; grid-template-columns: auto 1fr; gap: 4px 8px; align-items: center; margin-top: 6px; }
+.tooltip .tt-draft img { width: 24px; height: 24px; border-radius: 4px; margin-right: 2px; vertical-align: middle; }
+
+/* Vue 3 */
+.v3-layout { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 24px; align-items: start; }
+.side-panel { border-left: 1px solid var(--border); padding-left: 20px; }
+.panel-sub, .panel-empty { color: var(--text-secondary); font-size: 13px; margin: 0 0 10px; }
+.brush .selection { fill: var(--series-1); fill-opacity: 0.08; stroke: var(--series-1); stroke-width: 1; }
+
+/* Vue 4 : grille d'icônes regroupées par classe. */
+.v4-layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 24px; align-items: start; }
+.class-group { margin-bottom: 14px; }
+.class-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 6px; font-size: 14px; }
+.class-head strong { font-weight: 600; }
+.class-head span { color: var(--text-secondary); font-size: 13px; font-variant-numeric: tabular-nums; }
+.class-icons { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.champ {
+  position: relative; padding: 0; border-radius: 50%; overflow: hidden; flex: none;
+  border: 3px solid var(--div-mid); background: var(--grid);
+  transition: width .5s, height .5s, border-color .5s, opacity .3s;
+}
+.champ img { width: 100%; height: 100%; display: block; transform: scale(1.12); }
+.champ:hover { box-shadow: 0 0 0 2px var(--text-primary); }
+.champ.selected { box-shadow: 0 0 0 3px var(--text-primary); }
+.champ.rare { opacity: .45; }
+.detail-head { display: flex; gap: 12px; align-items: center; margin-bottom: 8px; }
+.detail-head img { width: 48px; height: 48px; border-radius: 8px; }
+.detail-head .big { font-size: 20px; font-weight: 600; }
+.stat-row { display: flex; gap: 16px; font-size: 13px; color: var(--text-secondary); margin-bottom: 10px; }
+.stat-row b { display: block; color: var(--text-primary); font-size: 17px; font-variant-numeric: tabular-nums; }
+.item-list { list-style: none; padding: 0; margin: 0; }
+.item-list li { display: grid; grid-template-columns: 28px 1fr auto; gap: 8px; align-items: center; font-size: 13px; padding: 3px 0; }
+.item-list img { width: 28px; height: 28px; border-radius: 4px; }
+.item-list .pct { font-variant-numeric: tabular-nums; color: var(--text-secondary); }
+
+/* Tableaux (vue accessible). */
+.table-view { margin-top: 12px; font-size: 13px; }
+.table-view summary { cursor: pointer; color: var(--text-secondary); }
+.table-view table { border-collapse: collapse; margin-top: 8px; font-variant-numeric: tabular-nums; }
+.table-view th, .table-view td { padding: 4px 10px; border-bottom: 1px solid var(--grid); text-align: right; }
+.table-view th:first-child, .table-view td:first-child { text-align: left; }
+.table-view .scroll { max-height: 320px; overflow: auto; }
+
+.method ul { padding-left: 20px; margin: 8px 0; }
+.method li { margin-bottom: 6px; }
+.credits { color: var(--text-secondary); font-size: 13px; }
+.loading { position: fixed; inset: auto 0 24px; text-align: center; color: var(--text-secondary); }
+.updating { opacity: .55; transition: opacity .2s; }
+
+@media (max-width: 900px) {
+  .v3-layout, .v4-layout { grid-template-columns: 1fr; }
+  .side-panel { border-left: 0; padding-left: 0; border-top: 1px solid var(--border); padding-top: 16px; }
+}
