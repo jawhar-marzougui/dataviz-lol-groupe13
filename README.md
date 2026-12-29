@@ -10,6 +10,15 @@ Groupe 13 : Jawhar Marzougui, Wajdi Hamdoun, Mostafa Harmoush
 Quatre vues D3.js liées pour explorer, sur plusieurs milliers de parties professionnelles,
 les facteurs associés à la victoire : avance en or, objectifs neutres, remontées, draft et objets.
 
+![Capture de la vue 3 : nuage des remontées et taux de remontée par ligue](docs/img/capture-vue3.png)
+
+<details>
+<summary>Autre capture : vue 1, taux de victoire selon l'écart d'or à 15 min</summary>
+
+![Capture de la vue 1 : taux de victoire selon l'écart d'or](docs/img/capture-vue1.png)
+
+</details>
+
 | Vue | Question (tâche) | Encodage |
 |---|---|---|
 | 1 · Avance en or | À partir de quel écart d'or une partie est-elle « jouée » ? | Courbes du taux de victoire par tranche de 1 000 or, une couleur par ligue, curseur 10/15/20/25 min avec transition animée |
@@ -35,6 +44,10 @@ Avant la partie, la **draft** : chaque équipe bannit 5 champions puis en choisi
 Le site ouvre sur cette carte annotée, avant les quatre vues.
 
 <br clear="right">
+
+## Documents du projet
+
+Le document de cadrage est dans le [wiki du dépôt](https://github.com/jawhar-marzougui/dataviz-lol-groupe13/wiki).
 
 ## Structure
 
