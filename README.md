@@ -47,7 +47,7 @@ Le site ouvre sur cette carte annotée, avant les quatre vues.
 
 ## Documents du projet
 
-Le document de cadrage est dans le [wiki du dépôt](https://github.com/jawhar-marzougui/dataviz-lol-groupe13/wiki).
+Le document de cadrage est dans le [wiki du dépôt](https://github.com/jawhar-marzougui/dataviz-lol-groupe13/wiki/Document-de-cadrage).
 
 ## Structure
 
